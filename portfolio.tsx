@@ -16,6 +16,8 @@ import {
   Server,
   TrendingUp,
   GraduationCap,
+  Briefcase,
+  Trophy,
   MapPin,
   Calendar,
   ChevronDown,
@@ -91,6 +93,29 @@ export default function Component() {
     { name: "LLMs/RAG", level: 88, category: "AI" },
     { name: "Git/GitHub", level: 90, category: "Tools" },
     { name: "SQL", level: 85, category: "Database" },
+    { name: "C++", level: 80, category: "Language" },
+    { name: "C", level: 75, category: "Language" },
+    { name: "Java", level: 80, category: "Language" },
+    { name: "HTML & CSS", level: 85, category: "Frontend" },
+    { name: "Mongoose ODM", level: 85, category: "Backend" },
+    { name: "WebSocket", level: 80, category: "Backend" },
+    { name: "JWT & Role-Based Access", level: 85, category: "Backend" },
+    { name: "MVC Architecture", level: 80, category: "Backend" },
+    { name: "Bootstrap", level: 75, category: "Frontend" },
+    { name: "MySQL", level: 80, category: "Database" },
+    { name: "PostgreSQL", level: 75, category: "Database" },
+    { name: "TiDB Cloud", level: 70, category: "Database" },
+    { name: "Vector Databases", level: 80, category: "AI" },
+    { name: "Embeddings & Prompt Engineering", level: 80, category: "AI" },
+    { name: "Ollama", level: 80, category: "AI" },
+    { name: "Machine Learning", level: 75, category: "AI" },
+    { name: "Supervised Learning & Data Preprocessing", level: 75, category: "AI" },
+    { name: "Scikit-learn, Pandas & NumPy", level: 75, category: "AI" },
+    { name: "Linux & Postman", level: 80, category: "Tools" },
+    { name: "Vercel, Render & Cloudinary", level: 80, category: "Tools" },
+    { name: "Data Structures & Algorithms", level: 80, category: "Core CS" },
+    { name: "OOP, DBMS, Database Design & Operating Systems", level: 80, category: "Core CS" },
+    { name: "Software Engineering", level: 75, category: "Core CS" },
   ]
 
   const projects = [
@@ -642,6 +667,58 @@ export default function Component() {
                 </CardContent>
               </Card>
 
+              <Card className="mt-8 bg-white/5 border-white/10 backdrop-blur-md">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <GraduationCap className="w-6 h-6 text-cyan-400" />
+                    Earlier Education
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="text-white/80">
+                  <h3 className="font-semibold text-lg text-white">SSC</h3>
+                  <p className="text-purple-300">MES Waghire High School</p>
+                  <div className="flex items-center gap-4 mt-2 text-sm">
+                    <span className="flex items-center gap-1"><Calendar className="w-4 h-4" />2022</span>
+                    <span>93.20%</span>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="mt-8 bg-white/5 border-white/10 backdrop-blur-md">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <Briefcase className="w-6 h-6 text-purple-400" />
+                    Experience
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="text-white/80">
+                  <h3 className="font-semibold text-lg text-white">Software Development Intern</h3>
+                  <p className="text-purple-300">Career Fortune &amp; IT Solutions</p>
+                  <p className="text-sm text-white/60 mt-1">May 2024 – July 2024</p>
+                  <ul className="list-disc pl-5 mt-3 space-y-2 text-sm">
+                    <li>Developed backend modules using Node.js, Express.js, Python, and C++ for scalable web applications.</li>
+                    <li>Designed, tested, and debugged REST APIs with Postman, improving maintainability and performance.</li>
+                    <li>Collaborated with the team using Git and GitHub.</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="mt-8 bg-white/5 border-white/10 backdrop-blur-md">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <Trophy className="w-6 h-6 text-cyan-400" />
+                    Achievements
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="text-white/80">
+                  <ul className="space-y-3 text-sm">
+                    <li><span className="font-semibold text-white">Best Backend Feature Implementation Award</span> — BACKFORGE 2026 Hackathon, NMIT, Pune</li>
+                    <li><span className="font-semibold text-white">2nd Place</span> — Hackspiration Hackathon, Vishwakarma Institute of Technology, Pune</li>
+                    <li><span className="font-semibold text-white">3rd Place</span> — Bhimfest 2024 Project Competition, Department of Social Justice and Special Assistance, Government of Maharashtra</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
               <div className="mt-8 grid grid-cols-2 gap-4">
                 {[
                   { value: "5+", label: "Projects Built" },
@@ -994,11 +1071,25 @@ export default function Component() {
               <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-lg blur opacity-30 group-hover:opacity-70 transition duration-1000"></div>
               <Card className="bg-white/5 border-white/10 backdrop-blur-md relative">
                 <CardContent className="p-6">
-                  <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); window.open('https://wa.me/919604276698', '_blank'); }}>
+                  <form
+                    className="space-y-4"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const formData = new FormData(e.currentTarget)
+                      const name = String(formData.get("name") ?? "")
+                      const email = String(formData.get("email") ?? "")
+                      const message = String(formData.get("message") ?? "")
+                      const subject = `Portfolio message from ${name}`
+                      const body = `From: ${name} (${email})\n\n${message}`
+                      window.location.href = `mailto:dppote37@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+                    }}
+                  >
                     <div className="relative">
                       <input
                         type="text"
+                        name="name"
                         placeholder="Your Name"
+                        required
                         className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
                         onMouseEnter={enterText}
                         onMouseLeave={leaveText}
@@ -1007,7 +1098,9 @@ export default function Component() {
                     <div className="relative">
                       <input
                         type="email"
+                        name="email"
                         placeholder="Your Email"
+                        required
                         className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
                         onMouseEnter={enterText}
                         onMouseLeave={leaveText}
@@ -1016,7 +1109,9 @@ export default function Component() {
                     <div className="relative">
                       <textarea
                         rows={5}
+                        name="message"
                         placeholder="Your Message"
+                        required
                         className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none"
                         onMouseEnter={enterText}
                         onMouseLeave={leaveText}
